@@ -111,6 +111,9 @@ nav{display:flex;align-items:center;justify-content:space-between;height:74px}
 .cat span{font-size:.85rem;color:var(--ink-soft);font-weight:600}
 .cat .go{position:absolute;top:20px;right:20px;opacity:0;transform:translateX(-6px);transition:.22s;color:var(--forest);font-weight:800}
 .cat:hover .go{opacity:1;transform:translateX(0)}
+.cat-group{margin-bottom:16px}
+.group-tag{display:inline-flex;align-items:center;gap:9px;font-family:'Manrope';font-weight:800;font-size:.78rem;letter-spacing:.11em;text-transform:uppercase;color:var(--gt);}
+.group-tag::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--gt)}
 
 /* ---------- providers ---------- */
 .providers{background:var(--paper-2)}
@@ -244,7 +247,7 @@ footer{padding:56px 0 30px;color:var(--ink-soft)}
     </div>
     <div class="nav-cta">
       <button class="btn btn-ghost">Sign in</button>
-      <button class="btn btn-solid" onclick="openBooking('a plumber')">Book now</button>
+      <button class="btn btn-solid" onclick="openBooking('a cleaner')">Book now</button>
     </div>
   </nav>
 </header>
@@ -253,22 +256,21 @@ footer{padding:56px 0 30px;color:var(--ink-soft)}
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="dot"></span> 4,200+ vetted pros near you</span>
-      <h1>Home help you can <em>actually</em> trust.</h1>
-      <p class="lead">Search, compare real reviews, and book a plumber, electrician or cleaner in under two minutes — pay securely, confirmation lands instantly.</p>
+      <span class="eyebrow"><span class="dot"></span> 1,200+ vetted cleaners near you</span>
+      <h1>A spotless home, <em>booked</em> in minutes.</h1>
+      <p class="lead">Compare trusted indoor &amp; outdoor cleaning pros, read real reviews, and book a slot in under two minutes — pay securely, confirmation lands instantly.</p>
 
       <div class="searchbar">
         <div class="field">
           <label>Service</label>
           <select id="heroService">
-            <option>Plumbing</option><option>Electrical</option><option>Cleaning</option>
-            <option>Handyman</option><option>Painting</option><option>Gardening</option>
+            <option>Indoor Cleaning</option><option>Outdoor Cleaning</option>
           </select>
         </div>
         <div class="divider"></div>
         <div class="field">
           <label>Location</label>
-          <input type="text" value="Austin, TX" id="heroLoc">
+          <input type="text" value="Cape Town" id="heroLoc">
         </div>
         <button class="btn btn-clay" onclick="openBooking(document.getElementById('heroService').value.toLowerCase())" aria-label="Search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -277,17 +279,17 @@ footer{padding:56px 0 30px;color:var(--ink-soft)}
 
       <div class="trust">
         <div class="t"><b>4.9</b><span class="stars">★★★★★</span> avg rating</div>
-        <div class="t"><b>38k</b> jobs completed</div>
+        <div class="t"><b>12k</b> cleans completed</div>
         <div class="t"><b>2 hr</b> avg response</div>
       </div>
     </div>
 
     <div class="hero-visual">
-      <div class="photo-card pc-1"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=700&q=70&auto=format" alt="Electrician at work"></div>
-      <div class="photo-card pc-2"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=70&auto=format" alt="Plumber fixing sink"></div>
+      <div class="photo-card pc-1"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=700&q=70&auto=format" alt="Cleaner tidying a bright home"></div>
+      <div class="photo-card pc-2"><img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=500&q=70&auto=format" alt="Spotless living space"></div>
       <div class="float-chip fc-rating">
         <div class="avstack"><span></span><span></span><span></span></div>
-        Booked 12 times today
+        Booked 18 times today
       </div>
       <div class="float-chip fc-booked"><span class="stars">★★★★★</span> "On time &amp; spotless"</div>
     </div>
@@ -299,19 +301,27 @@ footer{padding:56px 0 30px;color:var(--ink-soft)}
   <div class="wrap">
     <div class="section-head reveal">
       <div>
-        <h2>Browse by service</h2>
+        <h2>What can we clean for you?</h2>
       </div>
-      <p>Every pro is background-checked, insured, and rated only by customers with completed bookings.</p>
+      <p>Every cleaner is background-checked, insured, and rated only by customers with completed bookings. More services coming as we grow.</p>
+    </div>
+    <div class="cat-group reveal">
+      <span class="group-tag" style="--gt:var(--forest)">Indoor cleaning</span>
     </div>
     <div class="cats">
-      <div class="cat reveal" onclick="openBooking('a plumber')"><div class="ico" style="background:#e3ede7">🔧</div><h3>Plumbing</h3><span>820 pros</span><span class="go">→</span></div>
-      <div class="cat reveal" onclick="openBooking('an electrician')"><div class="ico" style="background:#fbeede">⚡</div><h3>Electrical</h3><span>640 pros</span><span class="go">→</span></div>
-      <div class="cat reveal" onclick="openBooking('a cleaner')"><div class="ico" style="background:#fae3da">🧹</div><h3>Cleaning</h3><span>1,150 pros</span><span class="go">→</span></div>
-      <div class="cat reveal" onclick="openBooking('a handyman')"><div class="ico" style="background:#e7e9f0">🔨</div><h3>Handyman</h3><span>530 pros</span><span class="go">→</span></div>
-      <div class="cat reveal" onclick="openBooking('a painter')"><div class="ico" style="background:#e3ede7">🎨</div><h3>Painting</h3><span>410 pros</span><span class="go">→</span></div>
-      <div class="cat reveal" onclick="openBooking('a gardener')"><div class="ico" style="background:#e6efe0">🌿</div><h3>Gardening</h3><span>360 pros</span><span class="go">→</span></div>
-      <div class="cat reveal" onclick="openBooking('an HVAC tech')"><div class="ico" style="background:#fbeede">❄️</div><h3>HVAC</h3><span>290 pros</span><span class="go">→</span></div>
-      <div class="cat reveal" onclick="openBooking('a mover')"><div class="ico" style="background:#fae3da">📦</div><h3>Moving</h3><span>240 pros</span><span class="go">→</span></div>
+      <div class="cat reveal" onclick="openBooking('a home deep clean')"><div class="ico" style="background:#e3ede7">🏠</div><h3>Home deep clean</h3><span>Top to bottom</span><span class="go">→</span></div>
+      <div class="cat reveal" onclick="openBooking('a standard house clean')"><div class="ico" style="background:#e6efe0">🧽</div><h3>Standard clean</h3><span>Weekly / once-off</span><span class="go">→</span></div>
+      <div class="cat reveal" onclick="openBooking('a move in/out clean')"><div class="ico" style="background:#fbeede">📦</div><h3>Move in / out</h3><span>Deposit-back clean</span><span class="go">→</span></div>
+      <div class="cat reveal" onclick="openBooking('an office clean')"><div class="ico" style="background:#e7e9f0">🏢</div><h3>Office / commercial</h3><span>After-hours</span><span class="go">→</span></div>
+    </div>
+    <div class="cat-group reveal" style="margin-top:26px">
+      <span class="group-tag" style="--gt:var(--clay)">Outdoor cleaning</span>
+    </div>
+    <div class="cats">
+      <div class="cat reveal" onclick="openBooking('a garden clean-up')"><div class="ico" style="background:#e6efe0">🌿</div><h3>Garden clean-up</h3><span>Tidy &amp; clear</span><span class="go">→</span></div>
+      <div class="cat reveal" onclick="openBooking('window cleaning')"><div class="ico" style="background:#e3ede7">🪟</div><h3>Windows</h3><span>Streak-free</span><span class="go">→</span></div>
+      <div class="cat reveal" onclick="openBooking('patio & paving cleaning')"><div class="ico" style="background:#fae3da">🧱</div><h3>Patio &amp; paving</h3><span>Pressure wash</span><span class="go">→</span></div>
+      <div class="cat reveal" onclick="openBooking('gutter cleaning')"><div class="ico" style="background:#fbeede">🏚️</div><h3>Gutters</h3><span>Clear &amp; flush</span><span class="go">→</span></div>
     </div>
   </div>
 </section>
@@ -320,32 +330,32 @@ footer{padding:56px 0 30px;color:var(--ink-soft)}
 <section class="section providers" id="pros">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><h2>Top-rated pros this week</h2></div>
+      <div><h2>Top-rated cleaners this week</h2></div>
       <p>Ratings are locked to verified, completed jobs — no fake reviews, ever.</p>
     </div>
     <div class="pgrid">
       <article class="pcard reveal">
-        <div class="top"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=500&q=70&auto=format" alt=""><div class="fav">♡</div><div class="verified">✓ Verified</div></div>
+        <div class="top"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&q=70&auto=format" alt=""><div class="fav">♡</div><div class="verified">✓ Verified</div></div>
         <div class="body">
-          <div class="row"><div><h3>Marcus Reed</h3><div class="trade">Master Plumber</div></div><div class="rate"><b>4.9</b><span>★ 312 reviews</span></div></div>
-          <p class="review">"Fixed a burst pipe within the hour. Clean, polite, fair price."</p>
-          <div class="foot"><div class="price"><b>$65</b><span>/hr</span></div><button class="btn btn-solid" onclick="openBooking('Marcus Reed (Plumbing)')">Book</button></div>
-        </div>
-      </article>
-      <article class="pcard reveal">
-        <div class="top"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=500&q=70&auto=format" alt=""><div class="fav">♡</div><div class="verified">✓ Verified</div></div>
-        <div class="body">
-          <div class="row"><div><h3>Elena Ortiz</h3><div class="trade">Licensed Electrician</div></div><div class="rate"><b>5.0</b><span>★ 198 reviews</span></div></div>
-          <p class="review">"Rewired the whole kitchen safely. Explained every step. Highly recommend."</p>
-          <div class="foot"><div class="price"><b>$78</b><span>/hr</span></div><button class="btn btn-solid" onclick="openBooking('Elena Ortiz (Electrical)')">Book</button></div>
-        </div>
-      </article>
-      <article class="pcard reveal">
-        <div class="top"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500&q=70&auto=format" alt=""><div class="fav">♡</div><div class="verified">✓ Verified</div></div>
-        <div class="body">
-          <div class="row"><div><h3>Sparkle Crew</h3><div class="trade">Deep Cleaning</div></div><div class="rate"><b>4.8</b><span>★ 546 reviews</span></div></div>
+          <div class="row"><div><h3>Sparkle Crew</h3><div class="trade">Indoor · Deep Clean</div></div><div class="rate"><b>4.9</b><span>★ 546 reviews</span></div></div>
           <p class="review">"They made our move-out spotless. Landlord returned the full deposit!"</p>
-          <div class="foot"><div class="price"><b>$45</b><span>/hr</span></div><button class="btn btn-solid" onclick="openBooking('Sparkle Crew (Cleaning)')">Book</button></div>
+          <div class="foot"><div class="price"><b>R220</b><span>/hr</span></div><button class="btn btn-solid" onclick="openBooking('Sparkle Crew (Indoor)')">Book</button></div>
+        </div>
+      </article>
+      <article class="pcard reveal">
+        <div class="top"><img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=500&q=70&auto=format" alt=""><div class="fav">♡</div><div class="verified">✓ Verified</div></div>
+        <div class="body">
+          <div class="row"><div><h3>Thandi M.</h3><div class="trade">Indoor · Home &amp; Office</div></div><div class="rate"><b>5.0</b><span>★ 198 reviews</span></div></div>
+          <p class="review">"Reliable, thorough and so friendly. Our office has never looked better."</p>
+          <div class="foot"><div class="price"><b>R180</b><span>/hr</span></div><button class="btn btn-solid" onclick="openBooking('Thandi M. (Indoor)')">Book</button></div>
+        </div>
+      </article>
+      <article class="pcard reveal">
+        <div class="top"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=500&q=70&auto=format" alt=""><div class="fav">♡</div><div class="verified">✓ Verified</div></div>
+        <div class="body">
+          <div class="row"><div><h3>FreshYard Co.</h3><div class="trade">Outdoor · Patio &amp; Windows</div></div><div class="rate"><b>4.8</b><span>★ 312 reviews</span></div></div>
+          <p class="review">"Pressure-washed the whole patio and cleaned every window. Looks brand new."</p>
+          <div class="foot"><div class="price"><b>R250</b><span>/hr</span></div><button class="btn btn-solid" onclick="openBooking('FreshYard Co. (Outdoor)')">Book</button></div>
         </div>
       </article>
     </div>
@@ -359,7 +369,7 @@ footer{padding:56px 0 30px;color:var(--ink-soft)}
     <div class="steps">
       <div class="step reveal"><div class="bar"></div><h3>Search</h3><p>Pick a service and your area. See only pros who cover your postcode.</p></div>
       <div class="step reveal"><div class="bar"></div><h3>Compare</h3><p>Read verified reviews, ratings and transparent hourly rates side by side.</p></div>
-      <div class="step reveal"><div class="bar"></div><h3>Book &amp; pay</h3><p>Choose an exact date and time, pay securely by card or wallet.</p></div>
+      <div class="step reveal"><div class="bar"></div><h3>Book &amp; pay</h3><p>Choose an exact date and time, pay securely via Ozow or card (Visa/Mastercard).</p></div>
       <div class="step reveal"><h3>Relax</h3><p>Get instant confirmation and reminders. Rate the job when it's done.</p></div>
     </div>
   </div>
@@ -381,13 +391,13 @@ footer{padding:56px 0 30px;color:var(--ink-soft)}
     <div class="fgrid">
       <div class="fcol-brand">
         <div class="brand"><span class="mark">✦</span> Homely</div>
-        <p>The trusted way to book vetted local home-service pros — fast, fair, and hassle-free.</p>
+        <p>The trusted way to book vetted local cleaning pros — indoor &amp; outdoor, fast, fair, and hassle-free.</p>
       </div>
-      <div><h4>Services</h4><a href="#">Plumbing</a><a href="#">Electrical</a><a href="#">Cleaning</a><a href="#">Handyman</a></div>
+      <div><h4>Services</h4><a href="#">Home deep clean</a><a href="#">Move in / out</a><a href="#">Windows</a><a href="#">Patio &amp; paving</a></div>
       <div><h4>Company</h4><a href="#">About</a><a href="#">Become a pro</a><a href="#">Careers</a><a href="#">Blog</a></div>
       <div><h4>Support</h4><a href="#">Help center</a><a href="#">Trust &amp; safety</a><a href="#">Contact</a><a href="#">Terms</a></div>
     </div>
-    <div class="fbottom"><span>© 2026 Homely. Demo build for review.</span><span>Made with care · Austin, TX</span></div>
+    <div class="fbottom"><span>© 2026 Homely. Demo build for review.</span><span>Made with care · Cape Town, SA</span></div>
   </div>
 </footer>
 
@@ -429,18 +439,17 @@ footer{padding:56px 0 30px;color:var(--ink-soft)}
       <div class="mstep" data-step="4">
         <div class="slabel">Step 4 of 4</div><h4>Confirm &amp; pay</h4>
         <div class="summary">
-          <div class="sr"><span>Service</span><b id="sumService">Plumbing · Repair</b></div>
+          <div class="sr"><span>Service</span><b id="sumService">Indoor · Deep Clean</b></div>
           <div class="sr"><span>When</span><b id="sumWhen">—</b></div>
-          <div class="sr"><span>Call-out + 1st hour</span><b>$65.00</b></div>
-          <div class="sr"><span>Service fee</span><b>$4.90</b></div>
-          <div class="sr total"><span>Total due today</span><b>$69.90</b></div>
+          <div class="sr"><span>Clean (3 hrs @ R180)</span><b>R540.00</b></div>
+          <div class="sr"><span>Service fee</span><b>R25.00</b></div>
+          <div class="sr total"><span>Total due today</span><b>R565.00</b></div>
         </div>
         <div class="pay-methods">
-          <div class="pm sel" onclick="pickPm(this)">💳 Card</div>
-          <div class="pm" onclick="pickPm(this)"> Apple Pay</div>
-          <div class="pm" onclick="pickPm(this)">🅶 Google Pay</div>
+          <div class="pm sel" onclick="pickPm(this)">Ozow<small style="display:block;font-weight:600;font-size:.72rem;color:var(--ink-soft)">Instant EFT</small></div>
+          <div class="pm" onclick="pickPm(this)">Card<small style="display:block;font-weight:600;font-size:.72rem;color:var(--ink-soft)">Visa · Mastercard</small></div>
         </div>
-        <div class="field-in"><label>Card number</label><input type="text" placeholder="4242 4242 4242 4242"></div>
+        <div class="field-in" id="ozowNote"><label>Pay with Ozow</label><div style="border:1.5px solid var(--line);border-radius:11px;padding:14px;background:var(--card);font-weight:600;font-size:.9rem;color:var(--ink-soft)">You'll be redirected to Ozow to approve the payment instantly from your bank. 🔒</div></div>
       </div>
       <!-- confirmation -->
       <div class="mstep" data-step="5">
@@ -482,7 +491,16 @@ function buildCal(){
 function pickDay(el,v){document.querySelectorAll('.day').forEach(d=>d.classList.remove('sel'));el.classList.add('sel');sel.day=v;}
 function pickSlot(el,v){document.querySelectorAll('.slot').forEach(d=>d.classList.remove('sel'));el.classList.add('sel');sel.time=v;}
 function pick(el){el.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');sel.task=el.childNodes[0].textContent;}
-function pickPm(el){document.querySelectorAll('.pm').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');}
+function pickPm(el){
+  document.querySelectorAll('.pm').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');
+  const isCard=el.textContent.trim().startsWith('Card');
+  const box=document.getElementById('ozowNote');
+  if(isCard){
+    box.innerHTML='<label>Card number</label><input type="text" placeholder="4242 4242 4242 4242">';
+  }else{
+    box.innerHTML='<label>Pay with Ozow</label><div style="border:1.5px solid var(--line);border-radius:11px;padding:14px;background:var(--card);font-weight:600;font-size:.9rem;color:var(--ink-soft)">You\'ll be redirected to Ozow to approve the payment instantly from your bank. 🔒</div>';
+  }
+}
 
 function showStep(n){
   document.querySelectorAll('.mstep').forEach(s=>s.classList.remove('show'));
@@ -490,7 +508,7 @@ function showStep(n){
   document.querySelectorAll('.progress .p').forEach(p=>p.classList.toggle('active',+p.dataset.p<=Math.min(n,4)));
   document.getElementById('backBtn').style.visibility=(n>1&&n<5)?'visible':'hidden';
   const nb=document.getElementById('nextBtn');
-  if(n===4){nb.textContent='Pay $69.90 →';nb.className='btn btn-clay';}
+  if(n===4){nb.textContent='Pay R565.00 →';nb.className='btn btn-clay';}
   else if(n===5){document.getElementById('mFoot').style.display='none';}
   else{nb.textContent='Continue →';nb.className='btn btn-solid';}
 }
